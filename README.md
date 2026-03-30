@@ -1,49 +1,76 @@
 # DriveReady AI
 
-DriveReady AI is a production-oriented MVP for a mobile attention-readiness experience built with Expo React Native and FastAPI. It uses short cognitive tasks to estimate attention-related driving readiness indicators, compare performance to a personal baseline, and present an interpretable readiness score with careful non-diagnostic language.
+DriveReady AI is a production-oriented MVP for a mobile attention-readiness experience built with Expo React Native and FastAPI. It uses short cognitive tasks to estimate attention-related driving readiness indicators, compare performance against a personal baseline, and present an interpretable readiness score with careful non-diagnostic language.
 
-## Architecture Summary
+## What It Is
+- A mobile-first pre-drive readiness experience
+- A structured scoring system built from cognitive-task behavior
+- A baseline-aware longitudinal assessment product concept
+- An end-to-end portfolio project spanning mobile, backend, applied ML, UX, and product thinking
 
-The codebase is organized as a small monorepo:
+## What It Is Not
+- Not a medical diagnosis tool
+- Not a legal fitness-to-drive determination
+- Not a crash-prediction system
+- Not an LLM-scored black box
+
+> This system estimates attention-related readiness indicators from short cognitive tasks. It does not determine legal driving fitness, diagnose medical conditions, or replace professional assessment.
+
+## Key Features
+- 3-task readiness check covering reaction timing, inhibitory control, and sustained attention
+- Raw event logging from mobile to backend
+- Structured feature extraction and baseline comparison
+- Interpretable readiness score, risk band, subscores, and contributor evidence
+- Signal-stability layer for session-quality / reliability framing
+- Longitudinal history, trend summaries, and report-style session detail
+- Explanation generation grounded in stored structured outputs
+- Demo mode with seeded user and history for presentation use
+
+## Architecture Snapshot
+The codebase is organized as a monorepo:
 
 - `apps/mobile`: Expo React Native client
 - `apps/backend`: FastAPI backend, persistence, feature extraction, baseline logic, inference, and explanation orchestration
 - `packages/contracts`: shared API/data contracts
 - `packages/ui`: shared design tokens and helpers
-- `docs`: architecture and implementation notes
+- `docs`: architecture, case-study, review, and presentation-support material
 
-The runtime path stays structured and auditable:
+Runtime flow:
 
 1. Mobile records raw task events locally.
-2. Backend extracts behavioral features and compares them against a rolling baseline.
-3. Structured inference computes readiness score, band, and contributors.
-4. Explanation text is generated only from structured outputs.
+2. Backend extracts behavioral features from those events.
+3. Features are compared against a rolling personal baseline.
+4. Structured inference computes score, band, contributors, and signal stability.
+5. Explanation text is generated only from the stored structured result.
+6. Results and history are rendered in a mobile-first, interpretable UI.
 
-## Product Boundaries
+## Repository Guide
+- Architecture: [`docs/architecture.md`](./docs/architecture.md)
+- System flow: [`docs/system-flow.md`](./docs/system-flow.md)
+- Technical brief: [`docs/technical-brief.md`](./docs/technical-brief.md)
+- Reviewer guide: [`docs/reviewer-guide.md`](./docs/reviewer-guide.md)
+- Portfolio assets: [`docs/portfolio`](./docs/portfolio)
+- Final positioning: [`docs/final-positioning`](./docs/final-positioning)
 
-> This system estimates attention-related readiness indicators from short cognitive tasks. It does not determine legal driving fitness, diagnose medical conditions, or replace professional assessment.
+## Screens To Highlight
+For a polished repo walkthrough or demo, capture:
 
-## What This App Does / Does Not Do
+- Onboarding boundary statement
+- Home screen before the readiness check
+- Active cognitive task
+- Processing screen
+- Results screen with score, stability, and contributors
+- Insights / History report views
 
-What it does:
+Suggested screenshot and release-asset plan:
 
-- Measures reaction stability, inhibitory control, and sustained attention
-- Compares a session to a rolling personal baseline
-- Produces a structured readiness score, sub-scores, and factor breakdown
-- Uses an LLM only to explain structured results in careful non-diagnostic language
-
-What it does not do:
-
-- Diagnose medical conditions
-- Determine legal fitness to drive
-- Replace professional evaluation
-- Use an LLM as the prediction engine
+- [`docs/readme-screenshot-plan.md`](./docs/readme-screenshot-plan.md)
+- [`docs/github-repo-metadata.md`](./docs/github-repo-metadata.md)
 
 ## Local Setup
 
 ### 1. Environment
-
-Create a local `.env` from [.env.example](C:\Users\rohan\OneDrive%20-%20u1k1\Documents\New%20project\.env.example).
+Create a local `.env` from [`.env.example`](./.env.example).
 
 ```bash
 DRIVE_READY_ENV=development
@@ -53,10 +80,9 @@ DRIVE_READY_OPENAI_API_KEY=
 DRIVE_READY_OPENAI_MODEL=gpt-5-mini
 ```
 
-`OPENAI_API_KEY` is optional for local demos. Without it, the explanation layer uses the safe structured fallback text path.
+`DRIVE_READY_OPENAI_API_KEY` is optional for local demos. Without it, the explanation layer uses the safe structured fallback path.
 
 ### 2. Backend install and run
-
 ```bash
 cd apps/backend
 python -m pip install -e .[dev]
@@ -64,103 +90,63 @@ python app/seed/demo_seed.py
 python -m uvicorn app.main:app --reload --host 0.0.0.0 --port 8000
 ```
 
-Useful backend scripts:
-
-```bash
-npm run dev
-npm run seed
-npm run test
-```
-
 ### 3. Mobile install and run
-
 ```bash
 cd apps/mobile
 corepack pnpm install
 corepack pnpm start
 ```
 
-Useful mobile scripts:
-
-```bash
-corepack pnpm test -- --runInBand
-corepack pnpm typecheck
-```
-
 ### 4. Demo account
-
 - Email: `demo@driveready.ai`
 - Password: `Password123!`
 
-## Demo / Seed Workflow
-
-For a local presentation:
-
-1. Start the backend and run the seed command.
-2. Launch the Expo app with the backend running on `http://127.0.0.1:8000`.
-3. Leave demo mode enabled in the app settings if you want network-safe fallback behavior.
-4. Start a readiness check, complete the three short tasks, and let the processing screen resolve into Results.
-5. Open Insights to show trend, reaction profile, contributor breakdown, and baseline comparison.
-
-## Demo Script
-
-Suggested live walkthrough:
-
-1. Open Home and explain the product boundary: attention-readiness indicator, not diagnosis or legal fitness.
-2. Start the one-minute check and narrate the three task types briefly.
-3. Pause on Processing to explain the structured pipeline: raw events -> behavioral features -> baseline comparison -> prediction -> explanation.
-4. On Results, highlight the score, band, subscores, baseline trend, and factor bars.
-5. On Insights, show session history, reaction profile, and baseline comparison cards.
-6. End in Profile/Settings to show demo mode and privacy-oriented defaults.
-
-## Reviewer Checklist
-
-- Backend starts and `/health` returns `ok`
-- Demo seed user can authenticate
-- A readiness session can be started and completed
-- Results shows score, band, explanation, trend, and contributors
-- Insights shows session history, reaction profile, and baseline comparison
-- Demo fallback behaves safely when the backend is unavailable
+## Demo Workflow
+1. Start the backend and seed the demo user.
+2. Launch the Expo app with the backend running.
+3. Start a readiness check and complete the three short tasks.
+4. Pause on Processing to explain the structured pipeline.
+5. Use Results to show score, band, subscores, signal stability, and contributors.
+6. Use Insights / History to show baseline-aware trends and report detail.
 
 ## Test Commands
 
 Backend:
-
 ```bash
 cd apps/backend
 python -m pytest app/tests -q
 ```
 
 Frontend:
-
 ```bash
 cd apps/mobile
 node_modules\.bin\jest.cmd --runInBand
+corepack pnpm typecheck
 ```
 
-## Latest Test Results
-
+## Latest Validation
 Executed in this workspace:
 
-- Backend: `7 passed in 0.46s`
+- Backend: `9 passed in 0.55s`
 - Frontend: `1 test suite passed, 3 tests passed`
+- Mobile typecheck: passed
+
+## Current Status
+
+### Production-like already
+- cohesive mobile flow from onboarding through results and history
+- authenticated backend session handling with lifecycle validation
+- structured scoring pipeline with contributor extraction and signal stability
+- explanation-only LLM integration
+- baseline-aware longitudinal interpretation
+
+### Demo-oriented
+- seeded demo user/history path
+- placeholder brand assets rather than final exported marketing assets
+- no formal external validation dataset yet
 
 ## Troubleshooting
-
-- `python -m pytest` may not resolve user-site tools on Windows
-  Use the installed `pytest.exe` in `%APPDATA%\Python\Python311\Scripts` if needed.
-- `pnpm` is not on PATH
-  Use `corepack pnpm ...` from the mobile app folder.
-- Expo dependency install fails on Windows because of a native postinstall
-  This repo avoids the unused dependency that caused the failing Skia postinstall.
-- Backend cannot start because `.env` is missing
-  Copy values from [.env.example](C:\Users\rohan\OneDrive%20-%20u1k1\Documents\New%20project\.env.example) before running the API.
-- No OpenAI key is configured
-  Explanation generation falls back to the structured safe template path.
-
-## Current implementation status
-
-- Authenticated mobile session flow with secure token persistence and demo fallback
-- Strict backend session lifecycle validation and duplicate-completion protection
-- Premium Results and Insights presentation with upgraded charts and contributor visualization
-- Structured feature extraction, baseline deltas, readiness inference, and explanation-only LLM layer
+- If `pnpm` is not on PATH, use `corepack pnpm ...`
+- If no OpenAI key is configured, explanations fall back to the deterministic grounded path
+- If Expo Go fails on iPhone, ensure the project SDK matches Expo Go and start Metro with `--clear`
+- If backend startup fails, confirm `.env` exists and the database URL is valid
