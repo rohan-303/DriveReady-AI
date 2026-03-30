@@ -1,0 +1,210 @@
+import type { SessionResults } from "@driveready/contracts";
+
+export const demoResult: SessionResults = {
+  sessionId: "demo-session",
+  readinessScore: 78,
+  riskBand: "moderate",
+  subscores: {
+    reactionStability: 74,
+    attentionControl: 83,
+    sustainedFocus: 77,
+  },
+  topContributors: [
+    {
+      feature: "reaction_cv",
+      direction: "negative",
+      impact: 0.23,
+      label: "Response timing variability",
+      narrative: "Variability widened during the reaction task relative to your recent timing consistency.",
+      subscore: "reactionStability",
+      currentValue: 0.14,
+      baselineValue: 0.11,
+      deltaPct: 27.3,
+      unit: "pct",
+    },
+    {
+      feature: "gng_false_alarm_rate",
+      direction: "negative",
+      impact: 0.18,
+      label: "Impulsive no-go taps",
+      narrative: "A few more taps happened when the correct action was to hold back, relative to your usual inhibition accuracy.",
+      subscore: "attentionControl",
+      currentValue: 0.11,
+      baselineValue: 0.08,
+      deltaPct: 37.5,
+      unit: "pct",
+    },
+    {
+      feature: "sustained_late_accuracy",
+      direction: "positive",
+      impact: 0.14,
+      label: "Late-task accuracy",
+      narrative: "Accuracy in the later vigilance segment stayed close to your recent late-task baseline.",
+      subscore: "sustainedFocus",
+      currentValue: 0.88,
+      baselineValue: 0.9,
+      deltaPct: -2.2,
+      unit: "pct",
+    },
+  ],
+  signalStability: {
+    score: 71,
+    label: "Moderate signal stability",
+    level: "moderate",
+    summary:
+      "This stability indicator reflects how complete and internally consistent the measured session signals were, plus how mature your baseline is. It is not a probability of real-world driving safety.",
+    evidence: [
+      "Usable trial coverage: reaction 7, go/no-go 20, sustained attention 18.",
+      "Within-session consistency reflected reaction variability of 14% and late-task vigilance variability of 7%.",
+      "Baseline maturity is based on 14 prior sessions.",
+    ],
+  },
+  baselineDeltaSummary: {
+    overallDeltaPct: -8.4,
+    comparedToSessions: 14,
+    trend: {
+      direction: "improving",
+      label: "Improving",
+      change: 7.3,
+    },
+  },
+  subscoreDetails: {
+    reactionStability: {
+      key: "reactionStability",
+      title: "Reaction Stability",
+      score: 74,
+      whatItMeasures: "How steady and prompt your responses were once the reaction cue appeared.",
+      howCalculated: [
+        "Uses timing consistency across valid reaction trials.",
+        "Applies penalties for slow lapses and premature taps.",
+        "Compares the pattern with your recent reaction baseline.",
+      ],
+      affectedBy: [
+        "Variability widened during the reaction task relative to your recent timing consistency.",
+        "No premature taps were recorded, which helped keep the score from dropping further.",
+      ],
+      baselineComparison: "This signal was 27.3% worse than your recent baseline.",
+      measuredSignals: [
+        {
+          feature: "reaction_cv",
+          label: "Response timing variability",
+          value: 0.14,
+          baselineValue: 0.11,
+          deltaPct: 27.3,
+          unit: "pct",
+          note: "Lower variability indicates steadier reaction timing.",
+        },
+        {
+          feature: "reaction_lapse_count",
+          label: "Slow reaction lapses",
+          value: 1,
+          baselineValue: 0.7,
+          deltaPct: 42.9,
+          unit: "count",
+          note: "Higher counts indicate more unusually slow responses.",
+        },
+      ],
+    },
+    attentionControl: {
+      key: "attentionControl",
+      title: "Attention Control",
+      score: 83,
+      whatItMeasures: "How accurately you responded when action was required and withheld when it was not.",
+      howCalculated: [
+        "Combines go-target accuracy with misses and no-go false alarms.",
+        "Adds a timing-consistency penalty when go responses become uneven.",
+        "Compares the pattern with your recent go/no-go baseline.",
+      ],
+      affectedBy: [
+        "Go-target accuracy stayed strong compared with your typical control performance.",
+        "A few more taps happened when the correct action was to hold back, relative to your usual inhibition accuracy.",
+      ],
+      baselineComparison: "This signal stayed close to your recent baseline.",
+      measuredSignals: [
+        {
+          feature: "gng_hit_rate",
+          label: "Go-target accuracy",
+          value: 0.95,
+          baselineValue: 0.92,
+          deltaPct: 3.3,
+          unit: "pct",
+          note: "Higher hit rate indicates reliable detection when action is required.",
+        },
+        {
+          feature: "gng_false_alarm_rate",
+          label: "Impulsive no-go taps",
+          value: 0.11,
+          baselineValue: 0.08,
+          deltaPct: 37.5,
+          unit: "pct",
+          note: "Lower false alarms indicate stronger inhibitory control.",
+        },
+      ],
+    },
+    sustainedFocus: {
+      key: "sustainedFocus",
+      title: "Sustained Focus",
+      score: 77,
+      whatItMeasures: "How well accuracy and timing held up as the vigilance task progressed into its later phase.",
+      howCalculated: [
+        "Weights early-task accuracy, late-task accuracy, and the drop between them.",
+        "Applies added penalties for missed rare targets, late-phase slowing, and late-phase inconsistency.",
+        "Compares the pattern with your rolling sustained-attention baseline.",
+      ],
+      affectedBy: [
+        "Late-task accuracy stayed close to your recent late-task baseline.",
+        "Responses slowed slightly toward the end of the vigilance task.",
+      ],
+      baselineComparison: "This signal stayed close to your recent baseline.",
+      measuredSignals: [
+        {
+          feature: "sustained_early_accuracy",
+          label: "Early-task accuracy",
+          value: 0.93,
+          baselineValue: 0.94,
+          deltaPct: -1.1,
+          unit: "pct",
+          note: "Early accuracy shows how strongly the vigilance task started.",
+        },
+        {
+          feature: "sustained_late_accuracy",
+          label: "Late-task accuracy",
+          value: 0.88,
+          baselineValue: 0.9,
+          deltaPct: -2.2,
+          unit: "pct",
+          note: "Late accuracy shows how well focus held near the end of the task.",
+        },
+        {
+          feature: "sustained_decline_pct",
+          label: "Accuracy decline across the task",
+          value: 0.054,
+          baselineValue: 0.046,
+          deltaPct: 17.4,
+          unit: "pct",
+          note: "Lower decline means accuracy stayed steadier across the task.",
+        },
+      ],
+    },
+  },
+  interpretation: {
+    headline: "Mixed attention-readiness signal",
+    summary:
+      "This session scored 78 and landed in the moderate readiness band. The clearest measured drivers were response timing variability and impulsive no-go taps.",
+    evidence: [
+      "Variability widened during the reaction task relative to your recent timing consistency.",
+      "A few more taps happened when the correct action was to hold back, relative to your usual inhibition accuracy.",
+      "Late-task accuracy stayed close to your recent late-task baseline.",
+    ],
+    disclaimer:
+      "This system estimates attention-related readiness indicators from short cognitive tasks. It does not determine legal driving fitness, diagnose medical conditions, or replace professional assessment.",
+    signalStabilitySummary:
+      "This stability indicator reflects how complete and internally consistent the measured session signals were, plus how mature your baseline is. It is not a probability of real-world driving safety.",
+  },
+  trialSeries: {
+    reactionLatencies: [324, 338, 351, 319, 333, 361, 347],
+    sustainedLatencies: [418, 422, 431, 437, 448, 462, 470],
+  },
+  explanation:
+    "This session scored 78 and landed in the moderate readiness band. The clearest measured drivers were response timing variability and impulsive no-go taps. Variability widened during the reaction task relative to your recent timing consistency. A few more taps happened when the correct action was to hold back, relative to your usual inhibition accuracy. This reflects structured attention-task signals only and is not a diagnosis or legal determination.",
+};

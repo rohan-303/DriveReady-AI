@@ -1,0 +1,17 @@
+node_modules
+.expo
+.turbo
+dist
+coverage
+.codex-bin
+.env
+.env.local
+.pytest_cache
+__pycache__
+.mypy_cache
+.venv
+*.pyc
+*.egg-info
+*.db
+apps/backend/.ruff_cache
+apps/backend/alembic/versions/*.pyc

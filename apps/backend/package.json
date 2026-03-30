@@ -1,0 +1,12 @@
+{
+  "name": "@driveready/backend",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "python -m uvicorn app.main:app --reload --host 0.0.0.0 --port 8000",
+    "seed": "python app/seed/demo_seed.py",
+    "test": "python -m pytest app/tests",
+    "lint": "python -m ruff check app",
+    "typecheck": "python -m compileall app"
+  }
+}

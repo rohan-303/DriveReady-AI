@@ -1,0 +1,30 @@
+{
+  "expo": {
+    "name": "DriveReady AI",
+    "slug": "driveready-ai",
+    "scheme": "driveready",
+    "version": "1.0.0",
+    "description": "Short cognitive readiness checks that estimate attention-related driving readiness indicators with careful, non-diagnostic interpretation.",
+    "backgroundColor": "#07111F",
+    "orientation": "portrait",
+    "userInterfaceStyle": "automatic",
+    "assetBundlePatterns": ["**/*"],
+    "splash": {
+      "backgroundColor": "#07111F",
+      "resizeMode": "contain"
+    },
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "ai.driveready.app"
+    },
+    "android": {
+      "package": "ai.driveready.app",
+      "adaptiveIcon": {
+        "backgroundColor": "#07111F"
+      }
+    },
+    "plugins": [
+      "expo-secure-store"
+    ]
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "name": "driveready-ai",
+  "private": true,
+  "version": "0.1.0",
+  "packageManager": "pnpm@9.15.0",
+  "scripts": {
+    "dev": "concurrently \"pnpm --filter @driveready/mobile start\" \"pnpm --filter @driveready/backend dev\"",
+    "dev:mobile": "pnpm --filter @driveready/mobile start",
+    "dev:backend": "pnpm --filter @driveready/backend dev",
+    "lint": "pnpm -r lint",
+    "test": "pnpm -r test",
+    "typecheck": "pnpm -r typecheck"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  }
+}

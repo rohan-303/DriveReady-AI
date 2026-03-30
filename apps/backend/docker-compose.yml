@@ -1,0 +1,24 @@
+version: "3.9"
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: driveready
+      POSTGRES_PASSWORD: driveready
+      POSTGRES_DB: driveready
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+  api:
+    build: .
+    environment:
+      DRIVE_READY_DATABASE_URL: postgresql+psycopg://driveready:driveready@db:5432/driveready
+      DRIVE_READY_ENV: development
+    ports:
+      - "8000:8000"
+    depends_on:
+      - db
+
+volumes:
+  postgres_data:
